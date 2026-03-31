@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Clinic - Doctor Portal</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f0f2f5; }
+        .header { background: linear-gradient(135deg, #004d40, #00695c); color: white; padding: 15px 30px; display: flex; justify-content: space-between; align-items: center; }
+        .header h1 { font-size: 22px; }
+        .header .subtitle { font-size: 12px; opacity: 0.8; }
+        .nav-links { display: flex; gap: 15px; }
+        .nav-links a { color: white; text-decoration: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+        .nav-links a:hover, .nav-links a.active { background: rgba(255,255,255,0.2); }
+        .login-container { display: flex; justify-content: center; align-items: center; min-height: 80vh; }
+        .login-box { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 400px; }
+        .login-box h2 { text-align: center; margin-bottom: 8px; color: #004d40; }
+        .login-box .subtitle { text-align: center; color: #666; margin-bottom: 30px; font-size: 14px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 6px; font-weight: 600; color: #333; font-size: 14px; }
+        .form-group input { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 14px; }
+        .form-group input:focus { border-color: #004d40; outline: none; box-shadow: 0 0 0 3px rgba(0,77,64,0.1); }
+        .btn { width: 100%; padding: 12px; background: #004d40; color: white; border: none; border-radius: 8px; font-size: 16px; cursor: pointer; font-weight: 600; }
+        .btn:hover { background: #00695c; }
+        .dashboard { display: none; padding: 30px; max-width: 900px; margin: 0 auto; }
+        .card { background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.08); margin-bottom: 20px; }
+        .card h3 { color: #004d40; margin-bottom: 15px; border-bottom: 2px solid #e0f2f1; padding-bottom: 10px; }
+        .welcome-msg { font-size: 18px; color: #333; margin-bottom: 20px; }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 15px; font-size: 14px; }
+        .alert-error { background: #ffebee; color: #c62828; border: 1px solid #ffcdd2; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th { background: #e0f2f1; color: #004d40; padding: 12px 16px; text-align: left; font-size: 14px; }
+        td { padding: 12px 16px; border-bottom: 1px solid #eee; font-size: 14px; }
+        tr:hover { background: #f5f5f5; }
+        .status-scheduled { color: #e65100; font-weight: 600; }
+        .status-completed { color: #2e7d32; font-weight: 600; }
+        .logout-btn { background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; display: none; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div>
+            <h1>🏥 Smart Clinic Management System</h1>
+            <div class="subtitle">Doctor Portal</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+            <div class="nav-links" id="navLinks" style="display:none;">
+                <a class="active" onclick="showSection('appointments')">My Appointments</a>
+                <a onclick="showSection('prescriptions')">Prescriptions</a>
+            </div>
+            <button class="logout-btn" id="logoutBtn" onclick="logout()">Logout</button>
+        </div>
+    </div>
+
+    <!-- Login Section -->
+    <div class="login-container" id="loginSection">
+        <div class="login-box">
+            <h2>👨‍⚕️ Doctor Login</h2>
+            <div class="subtitle">Enter your credentials to access your dashboard</div>
+            <div id="loginAlert"></div>
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="loginEmail" placeholder="doctor@clinic.com" value="ahmet@clinic.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="loginPassword" placeholder="Enter password" value="pass123">
+            </div>
+            <button class="btn" onclick="login()">Sign In</button>
+        </div>
+    </div>
+
+    <!-- Dashboard Section -->
+    <div class="dashboard" id="dashboardSection">
+        <p class="welcome-msg">Welcome, <strong>Dr. Ahmet Yilmaz</strong> — Cardiology</p>
+
+        <!-- Appointments -->
+        <div class="card" id="appointmentsSection">
+            <h3>📅 My Patient Appointments</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ali Veli</td>
+                        <td>2025-04-01</td>
+                        <td>09:00</td>
+                        <td><span class="status-scheduled">SCHEDULED</span></td>
+                    </tr>
+                    <tr>
+                        <td>Fatma Sahin</td>
+                        <td>2025-04-01</td>
+                        <td>10:00</td>
+                        <td><span class="status-completed">COMPLETED</span></td>
+                    </tr>
+                    <tr>
+                        <td>Hasan Yildiz</td>
+                        <td>2025-04-01</td>
+                        <td>11:00</td>
+                        <td><span class="status-scheduled">SCHEDULED</span></td>
+                    </tr>
+                    <tr>
+                        <td>Zeynep Arslan</td>
+                        <td>2025-04-02</td>
+                        <td>09:00</td>
+                        <td><span class="status-scheduled">SCHEDULED</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Prescriptions -->
+        <div class="card" id="prescriptionsSection" style="display:none;">
+            <h3>💊 Write Prescription</h3>
+            <div class="form-group">
+                <label>Patient</label>
+                <input type="text" placeholder="Patient name" value="Ali Veli">
+            </div>
+            <div class="form-group">
+                <label>Medication</label>
+                <input type="text" placeholder="Medication name" value="Aspirin">
+            </div>
+            <div class="form-group">
+                <label>Dosage</label>
+                <input type="text" placeholder="Dosage" value="100mg">
+            </div>
+            <div class="form-group">
+                <label>Instructions</label>
+                <input type="text" placeholder="Instructions" value="Take once daily after breakfast">
+            </div>
+            <button class="btn" onclick="alert('Prescription saved successfully!')">Save Prescription</button>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            if (email && password) {
+                document.getElementById('loginSection').style.display = 'none';
+                document.getElementById('dashboardSection').style.display = 'block';
+                document.getElementById('navLinks').style.display = 'flex';
+                document.getElementById('logoutBtn').style.display = 'block';
+            } else {
+                document.getElementById('loginAlert').innerHTML = '<div class="alert alert-error">Please enter valid credentials.</div>';
+            }
+        }
+        function logout() {
+            document.getElementById('loginSection').style.display = 'flex';
+            document.getElementById('dashboardSection').style.display = 'none';
+            document.getElementById('navLinks').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+        }
+        function showSection(section) {
+            document.getElementById('appointmentsSection').style.display = section === 'appointments' ? 'block' : 'none';
+            document.getElementById('prescriptionsSection').style.display = section === 'prescriptions' ? 'block' : 'none';
+            document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+    </script>
+</body>
+</html>
